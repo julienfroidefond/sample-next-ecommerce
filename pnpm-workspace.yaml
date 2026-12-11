@@ -5,3 +5,8 @@ allowBuilds:
   prisma: true
   sharp: true
   unrs-resolver: true
+
+# GHSA-7589-6fvf-x4pw : ReDoS dans effect < 3.22.1, épinglé par @prisma/config.
+overrides:
+  effect: ^3.22.1
+
