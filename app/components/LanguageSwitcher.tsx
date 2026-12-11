@@ -4,11 +4,15 @@ import { useRouter } from "next/navigation";
 
 const locales = ["fr", "en"] as const;
 
+function setLocaleCookie(lang: string) {
+  document.cookie = `NEXT_LOCALE=${lang};path=/;max-age=31536000`;
+}
+
 export function LanguageSwitcher({ currentLang }: { currentLang: string }) {
   const router = useRouter();
 
   const switchLang = (lang: string) => {
-    document.cookie = `NEXT_LOCALE=${lang};path=/;max-age=31536000`;
+    setLocaleCookie(lang);
     router.refresh();
   };
 
